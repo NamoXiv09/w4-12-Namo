@@ -34,21 +34,23 @@ export default function Home(){
 
     return(
         <View style={myStyles.container}>
-            {/* แสดวสิ่งที่บันทึห */}
+            <View style={myStyles.card}>
+            {/* แสดงสิ่งที่บันทึห */}
 
-            <Text>Fruite : {fruit}</Text>
+            <Text style={myStyles.headText} >Fruite : {fruit}</Text>
             {/* รับข้อความ */}
 
             <TextInput style={myStyles.input} value={text} onChangeText={setText} />
             {/* ปุ่มบันทึก */}
-            <TouchableOpacity onPress={saveFruit} >
+            <TouchableOpacity style={myStyles.saveButton} onPress={saveFruit} >
                 <Text>Save</Text>
             </TouchableOpacity>
 
             {/* ปุ่มลบ */}
-             <TouchableOpacity  style={myStyles.saveBT} onPress={removeFruit} >
+             <TouchableOpacity  style={myStyles.deleteButton} onPress={removeFruit} >
                 <Text>Delete</Text>
             </TouchableOpacity>
+            </View>
         </View>
     )
 }
@@ -60,16 +62,43 @@ const myStyles = StyleSheet.create({
         alignItems:"center",
         gap:10
     },
-    input:{
-        borderWidth:1,
-        width:"80%",
+    headText:{
+        fontSize:20,
+        fontWeight:600
     },
-    saveBT:{
-        backgroundColor:"green",
-        borderRadius:9,
-        textAlign:"center",
-        width:80,
-        height:30,
-        alignItems:"center"
-    }
+
+    input: {
+        width: "80%",
+        borderWidth: 1,
+        borderColor: "#A5D6A7",
+        borderRadius: 10,
+        padding: 10,
+        fontSize: 16,
+    },
+    saveButton: {
+        backgroundColor: "#4CAF50",
+        paddingVertical: 8,
+        paddingHorizontal: 20,
+        borderRadius: 10,
+        flexDirection:"row"
+    },
+    deleteButton: {
+        backgroundColor: "#B52A0E",
+        paddingVertical: 8,
+        paddingHorizontal: 20,
+        borderRadius: 10,
+        flexDirection:"row"
+    },
+    card: {
+        width: "85%",
+        backgroundColor: "white",
+        padding: 20,
+        borderRadius: 15,
+        alignItems: "center",
+        shadowColor: "black",
+        shadowOpacity: 0.15,
+        shadowRadius: 15,
+        elevation: 10,
+        gap: 15,
+    },
 })
